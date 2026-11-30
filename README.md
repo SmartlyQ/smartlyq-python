@@ -381,6 +381,30 @@ All methods below are available on the client. Full request/response documentati
 | `sq.edits.update(uid, body)` | `PATCH /edits/{uid}` | Update a video edit |
 | `sq.edits.export(uid)` | `POST /edits/{uid}/export` | Export a video edit |
 
+### Funnels
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `sq.funnels.list(query=None)` | `GET /funnels` | List funnels |
+| `sq.funnels.create(body)` | `POST /funnels` | Create a funnel |
+| `sq.funnels.list_templates()` | `GET /funnels/templates` | List funnel templates |
+| `sq.funnels.list_forms()` | `GET /funnels/forms` | List forms to place on steps |
+| `sq.funnels.get(hash)` | `GET /funnels/{hash}` | Get a funnel |
+| `sq.funnels.update(hash, body)` | `PATCH /funnels/{hash}` | Update a funnel |
+| `sq.funnels.delete(hash)` | `DELETE /funnels/{hash}` | Delete a funnel |
+| `sq.funnels.get_preview_link(hash)` | `GET /funnels/{hash}/preview-link` | Get the funnel's preview links |
+| `sq.funnels.list_steps(hash)` | `GET /funnels/{hash}/steps` | List a funnel's steps |
+| `sq.funnels.create_step(hash, body)` | `POST /funnels/{hash}/steps` | Add a step |
+| `sq.funnels.reorder_steps(hash, body)` | `POST /funnels/{hash}/steps/reorder` | Reorder steps |
+| `sq.funnels.get_step(hash, step_id)` | `GET /funnels/{hash}/steps/{step_id}` | Get a step |
+| `sq.funnels.update_step(hash, step_id, body)` | `PATCH /funnels/{hash}/steps/{step_id}` | Update a step |
+| `sq.funnels.delete_step(hash, step_id)` | `DELETE /funnels/{hash}/steps/{step_id}` | Delete a step |
+| `sq.funnels.set_step_content(hash, step_id, body)` | `PUT /funnels/{hash}/steps/{step_id}/content` | Set a step's page |
+| `sq.funnels.get_stats(hash, query=None)` | `GET /funnels/{hash}/stats` | Get funnel stats |
+| `sq.funnels.list_step_versions(hash, step_id)` | `GET /funnels/{hash}/steps/{step_id}/versions` | List a step's versions |
+| `sq.funnels.restore_step_version(hash, step_id, version_id)` | `POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore` | Restore a step version |
+| `sq.funnels.copy_from_urls(body)` | `POST /funnels/copy-from-urls` | Copy a funnel from page addresses |
+
 ### Images
 
 | Method | Endpoint | Description |
@@ -626,6 +650,27 @@ All methods below are available on the client. Full request/response documentati
 | `sq.webhooks.list_logs(query=None)` | `GET /webhooks/logs` | List webhook delivery logs |
 | `sq.webhooks.test(id)` | `POST /webhooks/{id}/test` | Send test webhook |
 | `sq.webhooks.replay_delivery(id)` | `POST /webhooks/deliveries/{id}/replay` | Replay a webhook delivery |
+
+### Websites
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `sq.websites.list(query=None)` | `GET /websites` | List websites |
+| `sq.websites.create(body)` | `POST /websites` | Create a website |
+| `sq.websites.list_templates()` | `GET /websites/templates` | List website templates |
+| `sq.websites.list_forms()` | `GET /websites/forms` | List forms to place on pages |
+| `sq.websites.get(hash)` | `GET /websites/{hash}` | Get a website |
+| `sq.websites.update(hash, body)` | `PATCH /websites/{hash}` | Update a website |
+| `sq.websites.delete(hash)` | `DELETE /websites/{hash}` | Delete a website |
+| `sq.websites.get_preview_link(hash)` | `GET /websites/{hash}/preview-link` | Get the website's preview links |
+| `sq.websites.list_pages(hash)` | `GET /websites/{hash}/pages` | List a website's pages |
+| `sq.websites.create_page(hash, body)` | `POST /websites/{hash}/pages` | Add a page |
+| `sq.websites.reorder_pages(hash, body)` | `POST /websites/{hash}/pages/reorder` | Reorder pages |
+| `sq.websites.get_page(hash, page_id)` | `GET /websites/{hash}/pages/{page_id}` | Get a page |
+| `sq.websites.update_page(hash, page_id, body)` | `PATCH /websites/{hash}/pages/{page_id}` | Update a page |
+| `sq.websites.delete_page(hash, page_id)` | `DELETE /websites/{hash}/pages/{page_id}` | Delete a page |
+| `sq.websites.set_page_content(hash, page_id, body)` | `PUT /websites/{hash}/pages/{page_id}/content` | Set a page's page |
+| `sq.websites.set_home_page(hash, page_id)` | `POST /websites/{hash}/pages/{page_id}/home` | Make a page the home page |
 
 ### WhatsApp
 

@@ -1147,6 +1147,120 @@ def test_edits_export(client):
     assert calls[-1] == ("POST", "/v1/edits/test-id/export")
 
 
+def test_funnels_list(client):
+    sq, calls = client
+    sq.funnels.list()
+    assert calls[-1] == ("GET", "/v1/funnels")
+
+
+def test_funnels_create(client):
+    sq, calls = client
+    sq.funnels.create({})
+    assert calls[-1] == ("POST", "/v1/funnels")
+
+
+def test_funnels_list_templates(client):
+    sq, calls = client
+    sq.funnels.list_templates()
+    assert calls[-1] == ("GET", "/v1/funnels/templates")
+
+
+def test_funnels_list_forms(client):
+    sq, calls = client
+    sq.funnels.list_forms()
+    assert calls[-1] == ("GET", "/v1/funnels/forms")
+
+
+def test_funnels_get(client):
+    sq, calls = client
+    sq.funnels.get("test-id")
+    assert calls[-1] == ("GET", "/v1/funnels/test-id")
+
+
+def test_funnels_update(client):
+    sq, calls = client
+    sq.funnels.update("test-id", {})
+    assert calls[-1] == ("PATCH", "/v1/funnels/test-id")
+
+
+def test_funnels_delete(client):
+    sq, calls = client
+    sq.funnels.delete("test-id")
+    assert calls[-1] == ("DELETE", "/v1/funnels/test-id")
+
+
+def test_funnels_get_preview_link(client):
+    sq, calls = client
+    sq.funnels.get_preview_link("test-id")
+    assert calls[-1] == ("GET", "/v1/funnels/test-id/preview-link")
+
+
+def test_funnels_list_steps(client):
+    sq, calls = client
+    sq.funnels.list_steps("test-id")
+    assert calls[-1] == ("GET", "/v1/funnels/test-id/steps")
+
+
+def test_funnels_create_step(client):
+    sq, calls = client
+    sq.funnels.create_step("test-id", {})
+    assert calls[-1] == ("POST", "/v1/funnels/test-id/steps")
+
+
+def test_funnels_reorder_steps(client):
+    sq, calls = client
+    sq.funnels.reorder_steps("test-id", {})
+    assert calls[-1] == ("POST", "/v1/funnels/test-id/steps/reorder")
+
+
+def test_funnels_get_step(client):
+    sq, calls = client
+    sq.funnels.get_step("test-id", "test-id")
+    assert calls[-1] == ("GET", "/v1/funnels/test-id/steps/test-id")
+
+
+def test_funnels_update_step(client):
+    sq, calls = client
+    sq.funnels.update_step("test-id", "test-id", {})
+    assert calls[-1] == ("PATCH", "/v1/funnels/test-id/steps/test-id")
+
+
+def test_funnels_delete_step(client):
+    sq, calls = client
+    sq.funnels.delete_step("test-id", "test-id")
+    assert calls[-1] == ("DELETE", "/v1/funnels/test-id/steps/test-id")
+
+
+def test_funnels_set_step_content(client):
+    sq, calls = client
+    sq.funnels.set_step_content("test-id", "test-id", {})
+    assert calls[-1] == ("PUT", "/v1/funnels/test-id/steps/test-id/content")
+
+
+def test_funnels_get_stats(client):
+    sq, calls = client
+    sq.funnels.get_stats("test-id")
+    assert calls[-1] == ("GET", "/v1/funnels/test-id/stats")
+
+
+def test_funnels_list_step_versions(client):
+    sq, calls = client
+    sq.funnels.list_step_versions("test-id", "test-id")
+    assert calls[-1] == ("GET", "/v1/funnels/test-id/steps/test-id/versions")
+
+
+def test_funnels_restore_step_version(client):
+    sq, calls = client
+    sq.funnels.restore_step_version("test-id", "test-id", "test-id")
+    assert calls[-1] == ("POST", "/v1/funnels/test-id/steps/test-id/versions/test-id/restore")
+
+
+def test_funnels_copy_from_urls(client):
+    sq, calls = client
+    sq.funnels.copy_from_urls({})
+    assert calls[-1] == ("POST", "/v1/funnels/copy-from-urls")
+
+
 def test_images_generate(client):
     sq, calls = client
     sq.images.generate({})
@@ -2231,6 +2345,102 @@ def test_webhooks_replay_delivery(client):
     sq, calls = client
     sq.webhooks.replay_delivery("test-id")
     assert calls[-1] == ("POST", "/v1/webhooks/deliveries/test-id/replay")
+
+
+def test_websites_list(client):
+    sq, calls = client
+    sq.websites.list()
+    assert calls[-1] == ("GET", "/v1/websites")
+
+
+def test_websites_create(client):
+    sq, calls = client
+    sq.websites.create({})
+    assert calls[-1] == ("POST", "/v1/websites")
+
+
+def test_websites_list_templates(client):
+    sq, calls = client
+    sq.websites.list_templates()
+    assert calls[-1] == ("GET", "/v1/websites/templates")
+
+
+def test_websites_list_forms(client):
+    sq, calls = client
+    sq.websites.list_forms()
+    assert calls[-1] == ("GET", "/v1/websites/forms")
+
+
+def test_websites_get(client):
+    sq, calls = client
+    sq.websites.get("test-id")
+    assert calls[-1] == ("GET", "/v1/websites/test-id")
+
+
+def test_websites_update(client):
+    sq, calls = client
+    sq.websites.update("test-id", {})
+    assert calls[-1] == ("PATCH", "/v1/websites/test-id")
+
+
+def test_websites_delete(client):
+    sq, calls = client
+    sq.websites.delete("test-id")
+    assert calls[-1] == ("DELETE", "/v1/websites/test-id")
+
+
+def test_websites_get_preview_link(client):
+    sq, calls = client
+    sq.websites.get_preview_link("test-id")
+    assert calls[-1] == ("GET", "/v1/websites/test-id/preview-link")
+
+
+def test_websites_list_pages(client):
+    sq, calls = client
+    sq.websites.list_pages("test-id")
+    assert calls[-1] == ("GET", "/v1/websites/test-id/pages")
+
+
+def test_websites_create_page(client):
+    sq, calls = client
+    sq.websites.create_page("test-id", {})
+    assert calls[-1] == ("POST", "/v1/websites/test-id/pages")
+
+
+def test_websites_reorder_pages(client):
+    sq, calls = client
+    sq.websites.reorder_pages("test-id", {})
+    assert calls[-1] == ("POST", "/v1/websites/test-id/pages/reorder")
+
+
+def test_websites_get_page(client):
+    sq, calls = client
+    sq.websites.get_page("test-id", "test-id")
+    assert calls[-1] == ("GET", "/v1/websites/test-id/pages/test-id")
+
+
+def test_websites_update_page(client):
+    sq, calls = client
+    sq.websites.update_page("test-id", "test-id", {})
+    assert calls[-1] == ("PATCH", "/v1/websites/test-id/pages/test-id")
+
+
+def test_websites_delete_page(client):
+    sq, calls = client
+    sq.websites.delete_page("test-id", "test-id")
+    assert calls[-1] == ("DELETE", "/v1/websites/test-id/pages/test-id")
+
+
+def test_websites_set_page_content(client):
+    sq, calls = client
+    sq.websites.set_page_content("test-id", "test-id", {})
+    assert calls[-1] == ("PUT", "/v1/websites/test-id/pages/test-id/content")
+
+
+def test_websites_set_home_page(client):
+    sq, calls = client
+    sq.websites.set_home_page("test-id", "test-id")
+    assert calls[-1] == ("POST", "/v1/websites/test-id/pages/test-id/home")
 
 
 def test_whats_app_send_whats_app_message(client):

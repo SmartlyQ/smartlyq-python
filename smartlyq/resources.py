@@ -899,6 +899,89 @@ class EditsResource:
         return self._client.request("POST", f"/edits/{quote(uid, safe='')}/export", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
 
+class FunnelsResource:
+    """Funnels endpoints."""
+
+    def __init__(self, client: CoreClient):
+        self._client = client
+
+    def list(self, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List funnels `GET /funnels`"""
+        return self._client.request("GET", "/funnels", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def create(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Create a funnel `POST /funnels`"""
+        return self._client.request("POST", "/funnels", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def list_templates(self, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List funnel templates `GET /funnels/templates`"""
+        return self._client.request("GET", "/funnels/templates", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def list_forms(self, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List forms to place on steps `GET /funnels/forms`"""
+        return self._client.request("GET", "/funnels/forms", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get a funnel `GET /funnels/{hash}`"""
+        return self._client.request("GET", f"/funnels/{quote(hash, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def update(self, hash: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Update a funnel `PATCH /funnels/{hash}`"""
+        return self._client.request("PATCH", f"/funnels/{quote(hash, safe='')}", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def delete(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Delete a funnel `DELETE /funnels/{hash}`"""
+        return self._client.request("DELETE", f"/funnels/{quote(hash, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get_preview_link(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get the funnel's preview links `GET /funnels/{hash}/preview-link`"""
+        return self._client.request("GET", f"/funnels/{quote(hash, safe='')}/preview-link", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def list_steps(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List a funnel's steps `GET /funnels/{hash}/steps`"""
+        return self._client.request("GET", f"/funnels/{quote(hash, safe='')}/steps", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def create_step(self, hash: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Add a step `POST /funnels/{hash}/steps`"""
+        return self._client.request("POST", f"/funnels/{quote(hash, safe='')}/steps", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def reorder_steps(self, hash: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Reorder steps `POST /funnels/{hash}/steps/reorder`"""
+        return self._client.request("POST", f"/funnels/{quote(hash, safe='')}/steps/reorder", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get_step(self, hash: str, step_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get a step `GET /funnels/{hash}/steps/{step_id}`"""
+        return self._client.request("GET", f"/funnels/{quote(hash, safe='')}/steps/{quote(step_id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def update_step(self, hash: str, step_id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Update a step `PATCH /funnels/{hash}/steps/{step_id}`"""
+        return self._client.request("PATCH", f"/funnels/{quote(hash, safe='')}/steps/{quote(step_id, safe='')}", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def delete_step(self, hash: str, step_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Delete a step `DELETE /funnels/{hash}/steps/{step_id}`"""
+        return self._client.request("DELETE", f"/funnels/{quote(hash, safe='')}/steps/{quote(step_id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def set_step_content(self, hash: str, step_id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Set a step's page `PUT /funnels/{hash}/steps/{step_id}/content`"""
+        return self._client.request("PUT", f"/funnels/{quote(hash, safe='')}/steps/{quote(step_id, safe='')}/content", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get_stats(self, hash: str, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get funnel stats `GET /funnels/{hash}/stats`"""
+        return self._client.request("GET", f"/funnels/{quote(hash, safe='')}/stats", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def list_step_versions(self, hash: str, step_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List a step's versions `GET /funnels/{hash}/steps/{step_id}/versions`"""
+        return self._client.request("GET", f"/funnels/{quote(hash, safe='')}/steps/{quote(step_id, safe='')}/versions", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def restore_step_version(self, hash: str, step_id: str, version_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Restore a step version `POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore`"""
+        return self._client.request("POST", f"/funnels/{quote(hash, safe='')}/steps/{quote(step_id, safe='')}/versions/{quote(version_id, safe='')}/restore", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def copy_from_urls(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Copy a funnel from page addresses `POST /funnels/copy-from-urls`"""
+        return self._client.request("POST", "/funnels/copy-from-urls", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+
 class ImagesResource:
     """Images endpoints."""
 
@@ -1714,6 +1797,77 @@ class WebhooksResource:
         return self._client.request("POST", f"/webhooks/deliveries/{quote(id, safe='')}/replay", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
 
+class WebsitesResource:
+    """Websites endpoints."""
+
+    def __init__(self, client: CoreClient):
+        self._client = client
+
+    def list(self, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List websites `GET /websites`"""
+        return self._client.request("GET", "/websites", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def create(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Create a website `POST /websites`"""
+        return self._client.request("POST", "/websites", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def list_templates(self, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List website templates `GET /websites/templates`"""
+        return self._client.request("GET", "/websites/templates", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def list_forms(self, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List forms to place on pages `GET /websites/forms`"""
+        return self._client.request("GET", "/websites/forms", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get a website `GET /websites/{hash}`"""
+        return self._client.request("GET", f"/websites/{quote(hash, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def update(self, hash: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Update a website `PATCH /websites/{hash}`"""
+        return self._client.request("PATCH", f"/websites/{quote(hash, safe='')}", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def delete(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Delete a website `DELETE /websites/{hash}`"""
+        return self._client.request("DELETE", f"/websites/{quote(hash, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get_preview_link(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get the website's preview links `GET /websites/{hash}/preview-link`"""
+        return self._client.request("GET", f"/websites/{quote(hash, safe='')}/preview-link", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def list_pages(self, hash: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List a website's pages `GET /websites/{hash}/pages`"""
+        return self._client.request("GET", f"/websites/{quote(hash, safe='')}/pages", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def create_page(self, hash: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Add a page `POST /websites/{hash}/pages`"""
+        return self._client.request("POST", f"/websites/{quote(hash, safe='')}/pages", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def reorder_pages(self, hash: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Reorder pages `POST /websites/{hash}/pages/reorder`"""
+        return self._client.request("POST", f"/websites/{quote(hash, safe='')}/pages/reorder", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get_page(self, hash: str, page_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get a page `GET /websites/{hash}/pages/{page_id}`"""
+        return self._client.request("GET", f"/websites/{quote(hash, safe='')}/pages/{quote(page_id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def update_page(self, hash: str, page_id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Update a page `PATCH /websites/{hash}/pages/{page_id}`"""
+        return self._client.request("PATCH", f"/websites/{quote(hash, safe='')}/pages/{quote(page_id, safe='')}", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def delete_page(self, hash: str, page_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Delete a page `DELETE /websites/{hash}/pages/{page_id}`"""
+        return self._client.request("DELETE", f"/websites/{quote(hash, safe='')}/pages/{quote(page_id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def set_page_content(self, hash: str, page_id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Set a page's page `PUT /websites/{hash}/pages/{page_id}/content`"""
+        return self._client.request("PUT", f"/websites/{quote(hash, safe='')}/pages/{quote(page_id, safe='')}/content", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def set_home_page(self, hash: str, page_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Make a page the home page `POST /websites/{hash}/pages/{page_id}/home`"""
+        return self._client.request("POST", f"/websites/{quote(hash, safe='')}/pages/{quote(page_id, safe='')}/home", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+
 class WhatsAppResource:
     """WhatsApp endpoints."""
 
@@ -1938,6 +2092,7 @@ def create_resources(client: CoreClient) -> dict[str, Any]:
         "crm_tasks": CrmTasksResource(client),
         "messages": MessagesResource(client),
         "edits": EditsResource(client),
+        "funnels": FunnelsResource(client),
         "images": ImagesResource(client),
         "jobs": JobsResource(client),
         "logs": LogsResource(client),
@@ -1951,6 +2106,7 @@ def create_resources(client: CoreClient) -> dict[str, Any]:
         "urls": UrlsResource(client),
         "videos": VideosResource(client),
         "webhooks": WebhooksResource(client),
+        "websites": WebsitesResource(client),
         "whats_app": WhatsAppResource(client),
         "workspaces": WorkspacesResource(client),
     }
