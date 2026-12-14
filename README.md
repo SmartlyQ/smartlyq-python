@@ -122,6 +122,8 @@ All methods below are available on the client. Full request/response documentati
 | `sq.ads.pause_set(id, body=None)` | `POST /ads/ad-sets/{id}/pause` | Pause an ad set |
 | `sq.ads.resume_set(id, body=None)` | `POST /ads/ad-sets/{id}/resume` | Resume an ad set |
 | `sq.ads.duplicate_set(id)` | `POST /ads/ad-sets/{id}/duplicate` | Duplicate an ad set |
+| `sq.ads.create_set(id, body)` | `POST /ads/ad-sets/{id}/ads` | Add ads to an ad set |
+| `sq.ads.get_launch(id)` | `GET /ads/launches/{id}` | Get an ad launch |
 | `sq.ads.archive_set(id)` | `POST /ads/ad-sets/{id}/archive` | Archive an ad set |
 | `sq.ads.list(query=None)` | `GET /ads/ads` | List ads |
 | `sq.ads.get(id)` | `GET /ads/ads/{id}` | Get an ad |

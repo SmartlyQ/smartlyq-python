@@ -139,6 +139,18 @@ def test_ads_duplicate_set(client):
     assert calls[-1] == ("POST", "/v1/ads/ad-sets/test-id/duplicate")
 
 
+def test_ads_create_set(client):
+    sq, calls = client
+    sq.ads.create_set("test-id", {})
+    assert calls[-1] == ("POST", "/v1/ads/ad-sets/test-id/ads")
+
+
+def test_ads_get_launch(client):
+    sq, calls = client
+    sq.ads.get_launch("test-id")
+    assert calls[-1] == ("GET", "/v1/ads/launches/test-id")
+
+
 def test_ads_archive_set(client):
     sq, calls = client
     sq.ads.archive_set("test-id")
