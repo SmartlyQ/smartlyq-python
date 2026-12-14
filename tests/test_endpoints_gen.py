@@ -163,10 +163,28 @@ def test_ads_list(client):
     assert calls[-1] == ("GET", "/v1/ads/ads")
 
 
+def test_ads_list_media(client):
+    sq, calls = client
+    sq.ads.list_media()
+    assert calls[-1] == ("GET", "/v1/ads/media")
+
+
+def test_ads_upload_media(client):
+    sq, calls = client
+    sq.ads.upload_media({})
+    assert calls[-1] == ("POST", "/v1/ads/media")
+
+
 def test_ads_get(client):
     sq, calls = client
     sq.ads.get("test-id")
     assert calls[-1] == ("GET", "/v1/ads/ads/test-id")
+
+
+def test_ads_update(client):
+    sq, calls = client
+    sq.ads.update("test-id", {})
+    assert calls[-1] == ("PATCH", "/v1/ads/ads/test-id")
 
 
 def test_ads_delete(client):
@@ -1349,6 +1367,18 @@ def test_media_confirm_upload(client):
     sq, calls = client
     sq.media.confirm_upload("test-id")
     assert calls[-1] == ("POST", "/v1/media/test-id/confirm")
+
+
+def test_media_create_upload_link(client):
+    sq, calls = client
+    sq.media.create_upload_link()
+    assert calls[-1] == ("POST", "/v1/media/upload-links")
+
+
+def test_media_get_upload_link(client):
+    sq, calls = client
+    sq.media.get_upload_link("test-id")
+    assert calls[-1] == ("GET", "/v1/media/upload-links/test-id")
 
 
 def test_media_upload_direct(client):

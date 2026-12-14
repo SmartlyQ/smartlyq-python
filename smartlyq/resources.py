@@ -116,9 +116,21 @@ class AdsResource:
         """List ads `GET /ads/ads`"""
         return self._client.request("GET", "/ads/ads", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def list_media(self, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List the Meta media library `GET /ads/media`"""
+        return self._client.request("GET", "/ads/media", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def upload_media(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Save to the Meta media library `POST /ads/media`"""
+        return self._client.request("POST", "/ads/media", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def get(self, id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Get an ad `GET /ads/ads/{id}`"""
         return self._client.request("GET", f"/ads/ads/{quote(id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def update(self, id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Change an ad `PATCH /ads/ads/{id}`"""
+        return self._client.request("PATCH", f"/ads/ads/{quote(id, safe='')}", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
     def delete(self, id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Delete an ad `DELETE /ads/ads/{id}`"""
@@ -1068,6 +1080,14 @@ class MediaResource:
     def confirm_upload(self, media_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Confirm a presigned upload `POST /media/{media_id}/confirm`"""
         return self._client.request("POST", f"/media/{quote(media_id, safe='')}/confirm", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def create_upload_link(self, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Create an upload link `POST /media/upload-links`"""
+        return self._client.request("POST", "/media/upload-links", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get_upload_link(self, id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get the files of an upload link `GET /media/upload-links/{id}`"""
+        return self._client.request("GET", f"/media/upload-links/{quote(id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
     def upload_direct(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Upload a file directly `POST /media/upload-direct`"""

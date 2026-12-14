@@ -126,7 +126,10 @@ All methods below are available on the client. Full request/response documentati
 | `sq.ads.get_launch(id)` | `GET /ads/launches/{id}` | Get an ad launch |
 | `sq.ads.archive_set(id)` | `POST /ads/ad-sets/{id}/archive` | Archive an ad set |
 | `sq.ads.list(query=None)` | `GET /ads/ads` | List ads |
+| `sq.ads.list_media(query=None)` | `GET /ads/media` | List the Meta media library |
+| `sq.ads.upload_media(body)` | `POST /ads/media` | Save to the Meta media library |
 | `sq.ads.get(id)` | `GET /ads/ads/{id}` | Get an ad |
+| `sq.ads.update(id, body)` | `PATCH /ads/ads/{id}` | Change an ad |
 | `sq.ads.delete(id)` | `DELETE /ads/ads/{id}` | Delete an ad |
 | `sq.ads.pause(id, body=None)` | `POST /ads/ads/{id}/pause` | Pause an ad |
 | `sq.ads.resume(id, body=None)` | `POST /ads/ads/{id}/resume` | Resume an ad |
@@ -439,6 +442,8 @@ All methods below are available on the client. Full request/response documentati
 | `sq.media.delete(media_id)` | `DELETE /media/{media_id}` | Delete media |
 | `sq.media.get_upload_url(body)` | `POST /media/upload-url` | Get presigned upload URL |
 | `sq.media.confirm_upload(media_id)` | `POST /media/{media_id}/confirm` | Confirm a presigned upload |
+| `sq.media.create_upload_link()` | `POST /media/upload-links` | Create an upload link |
+| `sq.media.get_upload_link(id)` | `GET /media/upload-links/{id}` | Get the files of an upload link |
 | `sq.media.upload_direct(body)` | `POST /media/upload-direct` | Upload a file directly |
 
 ### Presentations
