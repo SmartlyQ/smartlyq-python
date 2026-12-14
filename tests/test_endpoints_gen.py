@@ -115,6 +115,12 @@ def test_ads_get_set(client):
     assert calls[-1] == ("GET", "/v1/ads/ad-sets/test-id")
 
 
+def test_ads_update_set(client):
+    sq, calls = client
+    sq.ads.update_set("test-id", {})
+    assert calls[-1] == ("PATCH", "/v1/ads/ad-sets/test-id")
+
+
 def test_ads_delete_set(client):
     sq, calls = client
     sq.ads.delete_set("test-id")

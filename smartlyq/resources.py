@@ -84,6 +84,10 @@ class AdsResource:
         """Get an ad set `GET /ads/ad-sets/{id}`"""
         return self._client.request("GET", f"/ads/ad-sets/{quote(id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def update_set(self, id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Update an ad set `PATCH /ads/ad-sets/{id}`"""
+        return self._client.request("PATCH", f"/ads/ad-sets/{quote(id, safe='')}", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def delete_set(self, id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Delete an ad set `DELETE /ads/ad-sets/{id}`"""
         return self._client.request("DELETE", f"/ads/ad-sets/{quote(id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
