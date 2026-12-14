@@ -443,8 +443,6 @@ All methods below are available on the client. Full request/response documentati
 | `sq.media.delete(media_id)` | `DELETE /media/{media_id}` | Delete media |
 | `sq.media.get_upload_url(body)` | `POST /media/upload-url` | Get presigned upload URL |
 | `sq.media.confirm_upload(media_id)` | `POST /media/{media_id}/confirm` | Confirm a presigned upload |
-| `sq.media.create_upload_link()` | `POST /media/upload-links` | Create an upload link |
-| `sq.media.get_upload_link(id)` | `GET /media/upload-links/{id}` | Get the files of an upload link |
 | `sq.media.upload_direct(body)` | `POST /media/upload-direct` | Upload a file directly |
 
 ### Presentations

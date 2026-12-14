@@ -1375,18 +1375,6 @@ def test_media_confirm_upload(client):
     assert calls[-1] == ("POST", "/v1/media/test-id/confirm")
 
 
-def test_media_create_upload_link(client):
-    sq, calls = client
-    sq.media.create_upload_link()
-    assert calls[-1] == ("POST", "/v1/media/upload-links")
-
-
-def test_media_get_upload_link(client):
-    sq, calls = client
-    sq.media.get_upload_link("test-id")
-    assert calls[-1] == ("GET", "/v1/media/upload-links/test-id")
-
-
 def test_media_upload_direct(client):
     sq, calls = client
     sq.media.upload_direct({})

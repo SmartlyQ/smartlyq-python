@@ -1085,14 +1085,6 @@ class MediaResource:
         """Confirm a presigned upload `POST /media/{media_id}/confirm`"""
         return self._client.request("POST", f"/media/{quote(media_id, safe='')}/confirm", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
-    def create_upload_link(self, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
-        """Create an upload link `POST /media/upload-links`"""
-        return self._client.request("POST", "/media/upload-links", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
-
-    def get_upload_link(self, id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
-        """Get the files of an upload link `GET /media/upload-links/{id}`"""
-        return self._client.request("GET", f"/media/upload-links/{quote(id, safe='')}", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
-
     def upload_direct(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Upload a file directly `POST /media/upload-direct`"""
         return self._client.request("POST", "/media/upload-direct", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
