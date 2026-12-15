@@ -319,6 +319,12 @@ def test_ads_targeting_search(client):
     assert calls[-1] == ("GET", "/v1/ads/targeting-search")
 
 
+def test_ads_list_pages(client):
+    sq, calls = client
+    sq.ads.list_pages()
+    assert calls[-1] == ("GET", "/v1/ads/pages")
+
+
 def test_ads_list_page_posts(client):
     sq, calls = client
     sq.ads.list_page_posts("test-id")

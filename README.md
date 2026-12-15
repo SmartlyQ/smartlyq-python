@@ -152,6 +152,7 @@ All methods below are available on the client. Full request/response documentati
 | `sq.ads.sync_accounts()` | `POST /ads/sync` | Trigger an account sync |
 | `sq.ads.analytics(query=None)` | `GET /ads/analytics` | Ads performance analytics |
 | `sq.ads.targeting_search(query=None)` | `GET /ads/targeting-search` | Search Meta interest targeting |
+| `sq.ads.list_pages(query=None)` | `GET /ads/pages` | List the Facebook Pages of an ad account |
 | `sq.ads.list_page_posts(page_id, query=None)` | `GET /ads/pages/{page_id}/posts` | List a Page's organic posts |
 
 ### AI Captain

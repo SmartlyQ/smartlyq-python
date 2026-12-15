@@ -220,6 +220,10 @@ class AdsResource:
         """Search Meta interest targeting `GET /ads/targeting-search`"""
         return self._client.request("GET", "/ads/targeting-search", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def list_pages(self, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """List the Facebook Pages of an ad account `GET /ads/pages`"""
+        return self._client.request("GET", "/ads/pages", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def list_page_posts(self, page_id: str, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """List a Page's organic posts `GET /ads/pages/{page_id}/posts`"""
         return self._client.request("GET", f"/ads/pages/{quote(page_id, safe='')}/posts", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
