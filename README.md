@@ -151,6 +151,7 @@ All methods below are available on the client. Full request/response documentati
 | `sq.ads.list_audit_log(query=None)` | `GET /ads/audit-log` | List audit log entries |
 | `sq.ads.audience_estimate(body)` | `POST /ads/estimate` | Audience-size estimate |
 | `sq.ads.sync_accounts()` | `POST /ads/sync` | Trigger an account sync |
+| `sq.ads.get_results(query=None)` | `GET /ads/results` | Rank results over any dates or all time |
 | `sq.ads.analytics(query=None)` | `GET /ads/analytics` | Ads performance analytics |
 | `sq.ads.targeting_search(query=None)` | `GET /ads/targeting-search` | Search Meta interest targeting |
 | `sq.ads.list_pages(query=None)` | `GET /ads/pages` | List the Facebook Pages of an ad account |

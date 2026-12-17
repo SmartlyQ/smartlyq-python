@@ -313,6 +313,12 @@ def test_ads_sync_accounts(client):
     assert calls[-1] == ("POST", "/v1/ads/sync")
 
 
+def test_ads_get_results(client):
+    sq, calls = client
+    sq.ads.get_results()
+    assert calls[-1] == ("GET", "/v1/ads/results")
+
+
 def test_ads_analytics(client):
     sq, calls = client
     sq.ads.analytics()

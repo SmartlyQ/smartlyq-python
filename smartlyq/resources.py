@@ -216,6 +216,10 @@ class AdsResource:
         """Trigger an account sync `POST /ads/sync`"""
         return self._client.request("POST", "/ads/sync", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def get_results(self, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Rank results over any dates or all time `GET /ads/results`"""
+        return self._client.request("GET", "/ads/results", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def analytics(self, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Ads performance analytics `GET /ads/analytics`"""
         return self._client.request("GET", "/ads/analytics", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
