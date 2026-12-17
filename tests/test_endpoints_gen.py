@@ -91,6 +91,12 @@ def test_ads_duplicate_campaign(client):
     assert calls[-1] == ("POST", "/v1/ads/campaigns/test-id/duplicate")
 
 
+def test_ads_create_ad_set(client):
+    sq, calls = client
+    sq.ads.create_ad_set("test-id", {})
+    assert calls[-1] == ("POST", "/v1/ads/campaigns/test-id/ad-sets")
+
+
 def test_ads_archive_campaign(client):
     sq, calls = client
     sq.ads.archive_campaign("test-id")
@@ -145,9 +151,9 @@ def test_ads_duplicate_set(client):
     assert calls[-1] == ("POST", "/v1/ads/ad-sets/test-id/duplicate")
 
 
-def test_ads_create_set(client):
+def test_ads_create_ad_set_ads(client):
     sq, calls = client
-    sq.ads.create_set("test-id", {})
+    sq.ads.create_ad_set_ads("test-id", {})
     assert calls[-1] == ("POST", "/v1/ads/ad-sets/test-id/ads")
 
 

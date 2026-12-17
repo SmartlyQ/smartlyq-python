@@ -68,6 +68,10 @@ class AdsResource:
         """Duplicate a campaign `POST /ads/campaigns/{id}/duplicate`"""
         return self._client.request("POST", f"/ads/campaigns/{quote(id, safe='')}/duplicate", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def create_ad_set(self, id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Add an ad set to a campaign `POST /ads/campaigns/{id}/ad-sets`"""
+        return self._client.request("POST", f"/ads/campaigns/{quote(id, safe='')}/ad-sets", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def archive_campaign(self, id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Archive a campaign `POST /ads/campaigns/{id}/archive`"""
         return self._client.request("POST", f"/ads/campaigns/{quote(id, safe='')}/archive", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
@@ -104,7 +108,7 @@ class AdsResource:
         """Duplicate an ad set `POST /ads/ad-sets/{id}/duplicate`"""
         return self._client.request("POST", f"/ads/ad-sets/{quote(id, safe='')}/duplicate", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
-    def create_set(self, id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+    def create_ad_set_ads(self, id: str, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Add ads to an ad set `POST /ads/ad-sets/{id}/ads`"""
         return self._client.request("POST", f"/ads/ad-sets/{quote(id, safe='')}/ads", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
