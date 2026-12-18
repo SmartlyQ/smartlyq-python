@@ -1525,6 +1525,24 @@ def test_seo_serp(client):
     assert calls[-1] == ("POST", "/v1/seo/serp")
 
 
+def test_seo_youtube_serp(client):
+    sq, calls = client
+    sq.seo.youtube_serp({})
+    assert calls[-1] == ("POST", "/v1/seo/youtube-serp")
+
+
+def test_seo_youtube_video(client):
+    sq, calls = client
+    sq.seo.youtube_video({})
+    assert calls[-1] == ("POST", "/v1/seo/youtube-video")
+
+
+def test_seo_youtube_subtitles(client):
+    sq, calls = client
+    sq.seo.youtube_subtitles({})
+    assert calls[-1] == ("POST", "/v1/seo/youtube-subtitles")
+
+
 def test_seo_keyword_difficulty(client):
     sq, calls = client
     sq.seo.keyword_difficulty({})

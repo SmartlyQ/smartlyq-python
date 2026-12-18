@@ -488,6 +488,9 @@ All methods below are available on the client. Full request/response documentati
 | --- | --- | --- |
 | `sq.seo.keyword_research(body)` | `POST /seo/keyword-research` | Keyword research |
 | `sq.seo.serp(body)` | `POST /seo/serp` | Live SERP lookup |
+| `sq.seo.youtube_serp(body)` | `POST /seo/youtube-serp` | YouTube search results |
+| `sq.seo.youtube_video(body)` | `POST /seo/youtube-video` | YouTube video details |
+| `sq.seo.youtube_subtitles(body)` | `POST /seo/youtube-subtitles` | YouTube video transcript |
 | `sq.seo.keyword_difficulty(body)` | `POST /seo/keyword-difficulty` | Keyword difficulty |
 | `sq.seo.ranked_keywords(body)` | `POST /seo/ranked-keywords` | Ranked keywords (rank tracking) |
 | `sq.seo.domain_overview(body)` | `POST /seo/domain-overview` | Domain rank overview |

@@ -1213,6 +1213,18 @@ class SeoResource:
         """Live SERP lookup `POST /seo/serp`"""
         return self._client.request("POST", "/seo/serp", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def youtube_serp(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """YouTube search results `POST /seo/youtube-serp`"""
+        return self._client.request("POST", "/seo/youtube-serp", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def youtube_video(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """YouTube video details `POST /seo/youtube-video`"""
+        return self._client.request("POST", "/seo/youtube-video", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def youtube_subtitles(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """YouTube video transcript `POST /seo/youtube-subtitles`"""
+        return self._client.request("POST", "/seo/youtube-subtitles", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def keyword_difficulty(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Keyword difficulty `POST /seo/keyword-difficulty`"""
         return self._client.request("POST", "/seo/keyword-difficulty", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
