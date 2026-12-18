@@ -576,6 +576,7 @@ All methods below are available on the client. Full request/response documentati
 | `sq.social.x_unretweet(account_id, tweet_id)` | `DELETE /social/accounts/{account_id}/x/retweets/{tweet_id}` | Undo retweet |
 | `sq.social.edit_published_post(post_id, body)` | `POST /social/posts/{post_id}/edit` | Edit published post |
 | `sq.social.update_post_metadata(post_id, body)` | `POST /social/posts/{post_id}/update-metadata` | Update YouTube metadata |
+| `sq.social.get_post_youtube_metadata(post_id)` | `GET /social/posts/{post_id}/youtube-metadata` | Get YouTube metadata |
 | `sq.social.sync_external_posts(body)` | `POST /social/posts/sync-external` | Sync external posts |
 | `sq.social.account_insights(account_id)` | `GET /social/accounts/{account_id}/insights` | Live account insights |
 | `sq.social.gmb_locations(account_id, query=None)` | `GET /social/accounts/{account_id}/gmb/locations` | List Google locations |

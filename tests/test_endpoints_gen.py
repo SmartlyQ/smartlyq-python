@@ -1993,6 +1993,12 @@ def test_social_update_post_metadata(client):
     assert calls[-1] == ("POST", "/v1/social/posts/test-id/update-metadata")
 
 
+def test_social_get_post_youtube_metadata(client):
+    sq, calls = client
+    sq.social.get_post_youtube_metadata("test-id")
+    assert calls[-1] == ("GET", "/v1/social/posts/test-id/youtube-metadata")
+
+
 def test_social_sync_external_posts(client):
     sq, calls = client
     sq.social.sync_external_posts({})

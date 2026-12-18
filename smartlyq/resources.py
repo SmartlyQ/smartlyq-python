@@ -1539,6 +1539,10 @@ class SocialResource:
         """Update YouTube metadata `POST /social/posts/{post_id}/update-metadata`"""
         return self._client.request("POST", f"/social/posts/{quote(post_id, safe='')}/update-metadata", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def get_post_youtube_metadata(self, post_id: str, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get YouTube metadata `GET /social/posts/{post_id}/youtube-metadata`"""
+        return self._client.request("GET", f"/social/posts/{quote(post_id, safe='')}/youtube-metadata", profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def sync_external_posts(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """Sync external posts `POST /social/posts/sync-external`"""
         return self._client.request("POST", "/social/posts/sync-external", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
