@@ -247,6 +247,18 @@ def test_ads_list_pixels(client):
     assert calls[-1] == ("GET", "/v1/ads/pixels")
 
 
+def test_ads_create_pixel(client):
+    sq, calls = client
+    sq.ads.create_pixel({})
+    assert calls[-1] == ("POST", "/v1/ads/pixels")
+
+
+def test_ads_get_pixel(client):
+    sq, calls = client
+    sq.ads.get_pixel("test-id")
+    assert calls[-1] == ("GET", "/v1/ads/pixels/test-id")
+
+
 def test_ads_list_lead_forms(client):
     sq, calls = client
     sq.ads.list_lead_forms()

@@ -140,6 +140,8 @@ All methods below are available on the client. Full request/response documentati
 | `sq.ads.list_audiences(query=None)` | `GET /ads/audiences` | List audiences |
 | `sq.ads.create_audience(body)` | `POST /ads/audiences` | Create an audience |
 | `sq.ads.list_pixels(query=None)` | `GET /ads/pixels` | List pixels / conversion destinations |
+| `sq.ads.create_pixel(body)` | `POST /ads/pixels` | Create a Meta pixel |
+| `sq.ads.get_pixel(id, query=None)` | `GET /ads/pixels/{id}` | Get one pixel with its events |
 | `sq.ads.list_lead_forms(query=None)` | `GET /ads/lead-forms` | List lead forms |
 | `sq.ads.create_lead_form(body)` | `POST /ads/lead-forms` | Create a lead form |
 | `sq.ads.list_creatives(query=None)` | `GET /ads/creatives` | List creatives |

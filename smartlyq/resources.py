@@ -172,6 +172,14 @@ class AdsResource:
         """List pixels / conversion destinations `GET /ads/pixels`"""
         return self._client.request("GET", "/ads/pixels", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
 
+    def create_pixel(self, body: dict, *, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Create a Meta pixel `POST /ads/pixels`"""
+        return self._client.request("POST", "/ads/pixels", body=body, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
+    def get_pixel(self, id: str, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
+        """Get one pixel with its events `GET /ads/pixels/{id}`"""
+        return self._client.request("GET", f"/ads/pixels/{quote(id, safe='')}", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
+
     def list_lead_forms(self, *, query: dict | None = None, profile_id: str | None = None, idempotency_key: str | None = None, timeout: float | None = None) -> Any:
         """List lead forms `GET /ads/lead-forms`"""
         return self._client.request("GET", "/ads/lead-forms", query=query, profile_id=profile_id, idempotency_key=idempotency_key, timeout=timeout)
